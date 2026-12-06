@@ -1,0 +1,41 @@
+@use '../abstracts/mixins' as mix;
+@use '../abstracts/variables' as vars;
+
+.social {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 21px;
+    > img {
+        width: 129px;
+    }
+    div {
+        width: 154px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1;
+        a svg {
+            width: 20px;
+            height: 20px;
+            color: vars.$white-color;
+        }
+        a:hover svg {
+            color: vars.$green-color;
+        }
+    }
+    @include mix.breakpoint(tablet) {
+        flex-direction: row;
+        justify-content: space-between;
+        > img {
+            width: 172px;
+        }
+        div {
+            width: 192px;
+            a svg {
+                width: 24px;
+                height: 24px;
+            }
+        }
+    }
+}

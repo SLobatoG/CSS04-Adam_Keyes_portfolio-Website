@@ -1,0 +1,170 @@
+@use '../abstracts/mixins' as mix;
+@use '../abstracts/variables' as vars;
+
+header {
+    padding: 24px 16px 0 16px;
+    background-color: vars.$black-color;
+    color: vars.$white-color;
+    .hero {
+        position: relative;
+        > img:first-of-type {
+            width: 530px;
+            position: absolute;
+            left: calc(-16px - (530px / 1.54));
+            top: 32px;
+        }
+        .portrait {
+            width: 174px;
+            height: calc(383px - 91px);
+            position: absolute;
+            left: 50%;
+            top: 0px;
+            transform: translateX(-50%);
+            overflow: hidden;
+            img {
+                position: absolute;
+                bottom: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 174px;
+                height: auto;
+            }
+            background-image: linear-gradient(to bottom, rgba(36,36,36,0) 0%, rgba(36,36,36,1) 100%);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 0;
+        }
+        > img:last-of-type {
+            width: 129px;
+            position: absolute;
+            right: calc(-16px - (129px / 2));
+            top: 161px;
+        }
+        div:last-child {
+            text-align: center;
+            padding-bottom: 82px;
+        }
+        h1 {
+            padding-top: 332px;
+            font-size: 40px;
+            span:last-of-type {
+                position: relative;
+                display: inline-block;
+                &::after {
+                    content: "";
+                    position: absolute;
+                    left: 0;
+                    bottom: 0;
+                    width: 100%;
+                    height: 4px;
+                    background-color: vars.$green-color;
+                    transform: translateY(-3px);
+                }
+            }
+        }
+        p {
+            margin: 24px 0;
+            color: vars.$light-grey-color;
+            line-height: 1.5;
+        }
+    }
+}
+@include mix.breakpoint(tablet) {
+    header {
+        padding: 30px 32px 0 32px;
+        .hero {
+            > img:first-of-type {
+                left: calc(-32px - (530px / 2.05));
+            }
+            .portrait {
+                width: 322px;
+                height: 600px;
+                left: auto;
+                right: -32px;
+                top: -55.8px;
+                transform: none;
+                img {
+                    width: 100%;
+                    height: auto;
+                }
+            }
+            > img:last-of-type {
+                width: 129px;
+                position: absolute;
+                right: calc(-16px - (129px / 2));
+                top: calc(600px - 129px - 30px - 25px);
+            }
+            div:last-child {
+                text-align: left;
+                width: 460px;
+                padding-bottom: 60px;
+                h1 {
+                    padding-top: 94px;
+                    font-size: 70px;
+                    line-height: 1.1;
+                    position: relative;
+                    z-index: 2;
+                }
+                p {
+                    margin-top: 62px;
+                    margin-bottom: 40px;
+                    font-size: 18px;
+                    line-height: 1.5;
+                }
+                span:first-of-type {
+                    display: block;
+                }
+            }
+            h1 {
+                span:last-of-type {
+                    &::after {
+                        height: 6px;
+                        transform: translateY(3px);
+                    }
+                }
+            }
+        }
+    }
+}
+@include mix.breakpoint(desktop) {
+    header {
+        padding: 43px 165px 0 165px;
+        .hero {
+            > img:first-of-type {
+                left: calc(-165px - (530px / 5.1));
+            }
+            .portrait {
+                width: 445px;
+                height: 720px;
+                left: auto;
+                right: 0px;
+                top: -72px;
+                transform: none;
+                img {
+                    width: 100%;
+                    height: auto;
+                }
+            }
+            > img:last-of-type {
+                width: 129px;
+                position: absolute;
+                right: calc(445px - (129px / 2));
+                top: calc(600px - 129px - 30px - 25px);
+            }
+            div:last-child {
+                width: 780px;
+                h1 {
+                    font-size: 82px;
+                }
+                p {
+                    margin-right: 360px;
+                }
+                span:first-of-type {
+                    display: inline;
+                }
+                padding-bottom: 260px;
+            }
+        }
+    }
+}

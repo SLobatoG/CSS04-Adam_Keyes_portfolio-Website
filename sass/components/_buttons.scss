@@ -1,0 +1,14 @@
+@use '../abstracts/variables' as vars;
+
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    text-transform: uppercase;
+    color: vars.$white-color;
+    background-color: inherit;
+    border-bottom: 3px solid vars.$green-color;
+    padding-bottom: 12px;
+    &:hover {
+        color: vars.$green-color;
+    }
+}

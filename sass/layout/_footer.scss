@@ -1,0 +1,177 @@
+@use '../abstracts/mixins' as mix;
+@use '../abstracts/variables' as vars;
+
+footer {
+    padding: 0 16px 60px 16px;
+    background-color: vars.$dark-grey-color;
+    color: vars.$white-color;
+    .contact {
+        position: relative;
+        > div {
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            gap: 25px;
+            padding-top: 50px;
+            h2 {
+                font-size: 40px;
+            }
+            p {
+                padding-bottom: 12px;
+            }
+        }
+        form label *:not(span) {
+            text-transform: uppercase;
+        }
+        form {
+            padding-top: 38px;
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            input, textarea {
+                width: 100%;
+                background-color: inherit;
+                border: 0;
+                padding: 0 24px;
+                font-family: vars.$space-grotesk-font;
+                font-size: 16px;
+                color: vars.$white-color;
+            }
+            label {
+                input {
+                    height: 54px;
+                    border-bottom: 2px solid vars.$white-color;
+                }
+            }
+            label:nth-of-type(1) {
+                input {
+                    margin-bottom: 20px;
+                }
+            }
+            label:nth-of-type(2) {
+                input {
+                    margin-bottom: 30px;
+                }
+            }
+            label:nth-of-type(-n+2) {
+                position: relative;
+                img, span {
+                    display: none;
+                }
+                img {
+                    position: absolute;
+                    right: 0;
+                    top: 20px;
+                    width: 22px;
+                }
+                span {
+                    position: absolute;
+                    right: 0;
+                    top: 60px;
+                    justify-self: right;
+                    font-size: 12px;
+                    color: #FF6F5B;
+                }
+                input:invalid:not(:focus):not(:placeholder-shown) ~ img {
+                    display: block;
+                }
+                input:invalid:not(:focus):not(:placeholder-shown) ~ span {
+                    display: block;
+                }
+                input:invalid:not(:placeholder-shown) {
+                    border-bottom: 2px solid #FF6F5B;
+                }
+                input:valid:not(:placeholder-shown) {
+                    border-bottom: 2px solid vars.$green-color;
+                }
+            }
+            textarea {
+                height: 100px;
+                margin-bottom: 36px;
+                border-bottom: 2px solid vars.$white-color;
+            }
+            button {
+            width: fit-content;
+            display: inline-block;
+            align-self: flex-end;
+            border-left: 0;
+            border-right: 0;
+            border-top: 0;
+            font-size: 16px;
+            }
+            > img {
+                width: 530px;
+                position: absolute;
+                top: 430px;
+                left: calc(-16px - (530px / 1.54));
+                bottom: 103px;
+            }
+            padding-bottom: 88px;
+        }
+        border-bottom: 2px solid vars.$white-color; 
+    }
+    > div:first-of-type {
+        padding-bottom: 46px;
+    }
+    > .social {
+        @extend .social;
+    }
+}
+@include mix.breakpoint(tablet) {
+    footer {
+        padding: 0 32px 40px 32px;
+        .contact {
+            > div {
+                align-content: center;
+                h2 {
+                    font-size: 72px;
+                }
+                p {
+                    font-size: 18px;
+                    padding-bottom: 12px;
+                }
+            }
+            > div, form {
+                max-width: 430px;
+                margin-left: auto;
+                margin-right: auto;
+                width: 100%;
+            }
+            form {
+                > img {
+                    position: absolute;
+                    top: 547px;
+                    left: calc(-32px - (530px / 2.05) - 103px);
+                }
+            }
+        }
+    }
+}
+@include mix.breakpoint(desktop) {
+    footer {
+        padding: 0 165px 95px 165px;
+        .contact {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding-top: 44px;
+            > div {
+                h2 {
+                    font-size: 88px;
+                }
+            }
+            > div, form {
+                margin-left: 0;
+                margin-right: 0;
+                text-align: left;
+            }
+            form {
+                > img {
+                    position: absolute;
+                    top: 327px;
+                    left: calc(-165px - (530px - 325px));
+                }
+            }
+        }
+    }
+}
